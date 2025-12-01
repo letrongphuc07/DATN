@@ -1,17 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  Alert,
-  Badge,
-  Button,
-  Col,
-  Form,
-  Modal,
-  Row,
-  Spinner,
-  Table,
-  Tab,
-  Tabs,
-} from 'react-bootstrap';
+import { Alert, Badge, Button, Col, Form, Modal, Row, Spinner, Table, Tab, Tabs } from 'react-bootstrap';
 import { toast } from 'react-toastify';
 import { EventListItem, Venue, Organizer, Category, TicketType } from '../../types';
 import { fetchEvents, fetchEventDetail, createEvent, updateEvent, deleteEvent, EventCreatePayload } from '../../api/events';
@@ -762,7 +750,7 @@ const AdminEvents: React.FC = () => {
                         </td>
                         <td>
                           <Badge bg={ticket.isActive ? 'success' : 'secondary'}>
-                            {ticket.isActive ? 'Active' : 'Inactive'}
+                            {ticket.isActive ? 'Đang bán' : 'Tạm ngưng'}
                           </Badge>
                         </td>
                         <td className="d-flex gap-1">
@@ -818,7 +806,7 @@ const AdminEvents: React.FC = () => {
                         <Row className="g-2">
                           <Col md={6}>
                             <Form.Group controlId="seatSection">
-                              <Form.Label>Section</Form.Label>
+                              <Form.Label>Khu vực</Form.Label>
                               <Form.Control
                                 value={seatForm.section}
                                 onChange={(e) => setSeatForm({ ...seatForm, section: e.target.value })}
@@ -947,7 +935,7 @@ const AdminEvents: React.FC = () => {
                       <hr className="my-4" />
                       
                       <div>
-                        <h6 className="fw-semibold mb-3">Quản lý sections</h6>
+                        <h6 className="fw-semibold mb-3">Quản lý khu vực</h6>
                         {(() => {
                           const sections = Array.from(new Set(seatMapData.map(s => s.section))).sort();
                           if (sections.length === 0) {

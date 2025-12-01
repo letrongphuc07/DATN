@@ -10,30 +10,30 @@ import { useSignalR } from '../hooks/useSignalR';
 const orderStatusLabel = (status: number) => {
   switch (status) {
     case 0:
-      return { text: 'Pending', variant: 'warning' as const };
+      return { text: 'Chờ xác nhận', variant: 'warning' as const };
     case 1:
-      return { text: 'Confirmed', variant: 'success' as const };
+      return { text: 'Đã xác nhận', variant: 'success' as const };
     case 2:
-      return { text: 'Cancelled', variant: 'secondary' as const };
+      return { text: 'Đã hủy', variant: 'secondary' as const };
     case 3:
-      return { text: 'Refunded', variant: 'info' as const };
+      return { text: 'Đã hoàn trả', variant: 'info' as const };
     default:
-      return { text: 'Unknown', variant: 'dark' as const };
+      return { text: 'Không xác định', variant: 'dark' as const };
   }
 };
 
 const paymentStatusLabel = (status: number) => {
   switch (status) {
     case 0:
-      return { text: 'Unpaid', variant: 'warning' as const };
+      return { text: 'Chưa thanh toán', variant: 'warning' as const };
     case 1:
-      return { text: 'Paid', variant: 'success' as const };
+      return { text: 'Đã thanh toán', variant: 'success' as const };
     case 2:
-      return { text: 'Failed', variant: 'danger' as const };
+      return { text: 'Thất bại', variant: 'danger' as const };
     case 3:
-      return { text: 'Refunded', variant: 'info' as const };
+      return { text: 'Đã hoàn trả', variant: 'info' as const };
     default:
-      return { text: 'Unknown', variant: 'dark' as const };
+      return { text: 'Không xác định', variant: 'dark' as const };
   }
 };
 
@@ -411,10 +411,9 @@ const MyOrders: React.FC = () => {
                         <Table responsive size="sm" className="align-middle">
                           <thead>
                             <tr>
-                              <th>Nhà cung cấp</th>
+                              <th>Phương thức thanh toán</th>
                               <th>Số tiền</th>
                               <th>Ngày thanh toán</th>
-                              <th>Transaction</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -423,7 +422,6 @@ const MyOrders: React.FC = () => {
                                 <td>{payment.provider}</td>
                                 <td>{payment.amount.toLocaleString('vi-VN')} đ</td>
                                 <td>{payment.paidAt ? new Date(payment.paidAt).toLocaleString('vi-VN') : '-'}</td>
-                                <td className="text-muted small">{payment.transactionId || '-'}</td>
                               </tr>
                             ))}
                           </tbody>

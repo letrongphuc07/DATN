@@ -227,7 +227,7 @@ const EventDetail: React.FC = () => {
             {event.coverImageUrl && (
               <Card.Img variant="top" src={event.coverImageUrl} alt={event.name} style={{ maxHeight: 320, objectFit: 'cover' }} />
             )}
-            <Card.Body>
+            <Card.Body className="text-start">
               <div className="d-flex align-items-center gap-2 mb-2">
                 <Badge bg={upcoming ? 'success' : 'secondary'}>
                   {upcoming ? 'Sắp diễn ra' : 'Đang diễn ra / đã kết thúc'}
@@ -255,7 +255,7 @@ const EventDetail: React.FC = () => {
                   Xem trên Google Maps
                 </Button>
               )}
-              <p style={{ whiteSpace: 'pre-line' }}>{event.description || 'Chưa có mô tả chi tiết.'}</p>
+              <p className="text-muted mb-4"> <strong>Mô tả chi tiết:</strong> {event.description || 'Chưa có mô tả chi tiết.'}</p>
             </Card.Body>
           </Card>
         </Col>

@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "D:\\DoAnTotNghiep\\be\\ticketsales\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{9F74FF29-D1B7-4A3A-970D-15546BC9B401}|ticketsales\\ticketsales.csproj|d:\\doantotnghiep\\be\\ticketsales\\ticketsales\\controllers\\seatscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9F74FF29-D1B7-4A3A-970D-15546BC9B401}|ticketsales\\ticketsales.csproj|solutionrelative:ticketsales\\controllers\\seatscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{9F74FF29-D1B7-4A3A-970D-15546BC9B401}|ticketsales\\ticketsales.csproj|d:\\doantotnghiep\\be\\ticketsales\\ticketsales\\services\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F74FF29-D1B7-4A3A-970D-15546BC9B401}|ticketsales\\ticketsales.csproj|solutionrelative:ticketsales\\services\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9F74FF29-D1B7-4A3A-970D-15546BC9B401}|ticketsales\\ticketsales.csproj|d:\\doantotnghiep\\be\\ticketsales\\ticketsales\\migrations\\20251115120810_initial2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9F74FF29-D1B7-4A3A-970D-15546BC9B401}|ticketsales\\ticketsales.csproj|solutionrelative:ticketsales\\migrations\\20251115120810_initial2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{9F74FF29-D1B7-4A3A-970D-15546BC9B401}|ticketsales\\ticketsales.csproj|d:\\doantotnghiep\\be\\ticketsales\\ticketsales\\models\\organizer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F74FF29-D1B7-4A3A-970D-15546BC9B401}|ticketsales\\ticketsales.csproj|solutionrelative:ticketsales\\models\\organizer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,32 +18,33 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "SeatsController.cs",
-              "DocumentMoniker": "D:\\DoAnTotNghiep\\be\\ticketsales\\ticketsales\\Controllers\\SeatsController.cs",
-              "RelativeDocumentMoniker": "ticketsales\\Controllers\\SeatsController.cs",
-              "ToolTip": "D:\\DoAnTotNghiep\\be\\ticketsales\\ticketsales\\Controllers\\SeatsController.cs",
-              "RelativeToolTip": "ticketsales\\Controllers\\SeatsController.cs",
-              "ViewState": "AgIAAEIAAAAAAAAAAAAAADwAAAARAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "Organizer.cs",
+              "DocumentMoniker": "D:\\DoAnTotNghiep\\be\\ticketsales\\ticketsales\\Models\\Organizer.cs",
+              "RelativeDocumentMoniker": "ticketsales\\Models\\Organizer.cs",
+              "ToolTip": "D:\\DoAnTotNghiep\\be\\ticketsales\\ticketsales\\Models\\Organizer.cs",
+              "RelativeToolTip": "ticketsales\\Models\\Organizer.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-15T13:13:10.141Z",
+              "WhenOpened": "2025-11-29T12:39:56.309Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "20251115120810_initial2.cs",
-              "DocumentMoniker": "D:\\DoAnTotNghiep\\be\\ticketsales\\ticketsales\\Migrations\\20251115120810_initial2.cs",
-              "RelativeDocumentMoniker": "ticketsales\\Migrations\\20251115120810_initial2.cs",
-              "ToolTip": "D:\\DoAnTotNghiep\\be\\ticketsales\\ticketsales\\Migrations\\20251115120810_initial2.cs",
-              "RelativeToolTip": "ticketsales\\Migrations\\20251115120810_initial2.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "EmailService.cs",
+              "DocumentMoniker": "D:\\DoAnTotNghiep\\be\\ticketsales\\ticketsales\\Services\\EmailService.cs",
+              "RelativeDocumentMoniker": "ticketsales\\Services\\EmailService.cs",
+              "ToolTip": "D:\\DoAnTotNghiep\\be\\ticketsales\\ticketsales\\Services\\EmailService.cs",
+              "RelativeToolTip": "ticketsales\\Services\\EmailService.cs",
+              "ViewState": "AgIAAFQBAAAAAAAAAAAkwF4BAAAOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-15T12:08:10.691Z"
+              "WhenOpened": "2025-11-29T12:36:30.395Z",
+              "EditorCaption": ""
             }
           ]
         }

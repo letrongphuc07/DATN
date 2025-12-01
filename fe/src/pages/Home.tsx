@@ -31,11 +31,11 @@ const Home: React.FC = () => {
             <Col md={5}>
               <Card className="border-0 bg-light h-100">
                 <Card.Body className="d-flex flex-column justify-content-center text-center p-4">
-                  <h5 className="fw-semibold mb-3">Dành cho nhà tổ chức</h5>
+                  <h5 className="fw-semibold mb-3">Mọi thắt mắc liên hệ qua email bên dưới: </h5>
                   <p className="text-muted mb-4">
                     {isAdmin
                       ? 'Truy cập dashboard để quản lý sự kiện, loại vé, mã giảm giá và check-in.'
-                      : 'Nếu bạn là nhà tổ chức, hãy liên hệ quản trị viên để được cấp quyền quản lý sự kiện.'}
+                      : 'letrongphuc07@gmail.com'}
                   </p>
                   {isAdmin && (
                     <Button variant="outline-secondary" onClick={() => navigate('/admin')}>

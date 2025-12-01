@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 
 const Navbar: React.FC = () => {
   const { isAuthenticated, user, logout } = useAuth();
-  const isAdmin = user?.roles?.includes('Admin');
+  const isUser = user?.roles?.includes('User');
 
   return (
     <BsNavbar bg="white" expand="lg" className="border-bottom shadow-sm">
@@ -17,14 +17,14 @@ const Navbar: React.FC = () => {
         <BsNavbar.Collapse id="main-navbar" className="justify-content-between">
           <Nav className="me-auto">
             <LinkContainer to="/">
-              <Nav.Link>Home</Nav.Link>
+              <Nav.Link>Trang chủ</Nav.Link>
             </LinkContainer>
             <LinkContainer to="/events">
-              <Nav.Link>Events</Nav.Link>
+              <Nav.Link>Sự kiện</Nav.Link>
             </LinkContainer>
-            {isAdmin && (
-              <LinkContainer to="/admin">
-                <Nav.Link>Admin</Nav.Link>
+            {isUser && (
+              <LinkContainer to="/orders">
+                <Nav.Link>Giỏ hàng</Nav.Link>
               </LinkContainer>
             )}
           </Nav>

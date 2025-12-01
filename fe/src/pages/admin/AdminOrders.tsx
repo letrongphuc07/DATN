@@ -1,16 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  Alert,
-  Badge,
-  Button,
-  Card,
-  Col,
-  Form,
-  Modal,
-  Row,
-  Spinner,
-  Table,
-} from 'react-bootstrap';
+import { Alert, Badge, Button, Card, Col, Form, Modal, Row, Spinner, Table } from 'react-bootstrap';
 import { toast } from 'react-toastify';
 import * as signalR from '@microsoft/signalr';
 import { OrderSummary, OrderItem, OrderPayment, OrderAttendee } from '../../types';
@@ -18,17 +7,17 @@ import { fetchAllOrders, fetchOrderById, confirmPayment, PaymentConfirmationPayl
 import { useSignalR } from '../../hooks/useSignalR';
 
 const orderStatusOptions = [
-  { value: 0, label: 'Pending', color: 'warning' },
-  { value: 1, label: 'Confirmed', color: 'success' },
-  { value: 2, label: 'Cancelled', color: 'danger' },
-  { value: 3, label: 'Refunded', color: 'info' },
+  { value: 0, label: 'Chờ xác nhận', color: 'warning' },
+  { value: 1, label: 'Đã xác nhận', color: 'success' },
+  { value: 2, label: 'Đã hủy', color: 'danger' },
+  { value: 3, label: 'Đã hoàn trả', color: 'info' },
 ];
 
 const paymentStatusOptions = [
-  { value: 0, label: 'Unpaid', color: 'warning' },
-  { value: 1, label: 'Paid', color: 'success' },
-  { value: 2, label: 'Failed', color: 'danger' },
-  { value: 3, label: 'Refunded', color: 'info' },
+  { value: 0, label: 'Chưa thanh toán', color: 'warning' },
+  { value: 1, label: 'Đã thanh toán', color: 'success' },
+  { value: 2, label: 'Thất bại', color: 'danger' },
+  { value: 3, label: 'Đã hoàn trả', color: 'info' },
 ];
 
 const AdminOrders: React.FC = () => {
@@ -45,7 +34,7 @@ const AdminOrders: React.FC = () => {
   const [paymentForm, setPaymentForm] = useState<PaymentConfirmationPayload>({
     amount: 0,
     currency: 'VND',
-    provider: 'Manual',
+    provider: 'Chuyển khoản',
     transactionId: '',
     paidAt: new Date().toISOString().slice(0, 16),
   });
@@ -111,7 +100,7 @@ const AdminOrders: React.FC = () => {
           return newOrders;
         } else {
           // Add new order if not exists - always add new orders regardless of filters
-          toast.info(`🆕 Đơn hàng mới: ${updatedOrder.id.slice(0, 8).toUpperCase()} từ ${updatedOrder.buyerEmail}`, {
+          toast.info(`Đơn hàng mới: ${updatedOrder.id.slice(0, 8).toUpperCase()} từ ${updatedOrder.buyerEmail}`, {
             autoClose: 5000,
           });
           return [updatedOrder, ...prevOrders];
@@ -151,7 +140,7 @@ const AdminOrders: React.FC = () => {
     setPaymentForm({
       amount: order.totalAmount,
       currency: 'VND',
-      provider: 'Manual',
+      provider: 'Chuyển khoản',
       transactionId: '',
       paidAt: new Date().toISOString().slice(0, 16),
     });
@@ -170,7 +159,7 @@ const AdminOrders: React.FC = () => {
       const payload: PaymentConfirmationPayload = {
         amount: paymentForm.amount,
         currency: paymentForm.currency || 'VND',
-        provider: paymentForm.provider || 'Manual',
+        provider: paymentForm.provider || 'Chuyển khoản',
         transactionId: paymentForm.transactionId?.trim() || undefined,
         paidAt: paymentForm.paidAt ? new Date(paymentForm.paidAt).toISOString() : undefined,
       };
@@ -265,7 +254,7 @@ const AdminOrders: React.FC = () => {
       ) : orders.length === 0 ? (
         <Card className="border-0 shadow-sm">
           <Card.Body className="text-center py-5">
-            <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>📦</div>
+            <div style={{ fontSize: '3rem', marginBottom: '1rem' }}></div>
             <h5 className="text-muted">Chưa có đơn hàng nào</h5>
             <p className="text-muted small">Hãy thử thay đổi bộ lọc để tìm kiếm.</p>
           </Card.Body>
@@ -621,18 +610,7 @@ const AdminOrders: React.FC = () => {
                     </Form.Group>
                   </Col>
                 </Row>
-                <Form.Group className="mb-3">
-                  <Form.Label className="fw-semibold mb-2">Mã giao dịch (tùy chọn)</Form.Label>
-                  <Form.Control
-                    type="text"
-                    value={paymentForm.transactionId}
-                    onChange={(e) => setPaymentForm({ ...paymentForm, transactionId: e.target.value })}
-                    disabled={confirming}
-                    placeholder="Transaction ID"
-                    className="border-2"
-                    style={{ borderRadius: '8px' }}
-                  />
-                </Form.Group>
+                
                 <Form.Group className="mb-3">
                   <Form.Label className="fw-semibold mb-2">Ngày thanh toán</Form.Label>
                   <Form.Control

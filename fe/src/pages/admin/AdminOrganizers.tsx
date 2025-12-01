@@ -147,8 +147,8 @@ const AdminOrganizers: React.FC = () => {
           <thead>
             <tr>
               <th>Tên</th>
-              <th>Liên hệ</th>
-              <th>Owner</th>
+              <th>Email</th>
+              <th>Số điện thoại</th>
               <th style={{ width: 140 }}>Thao tác</th>
             </tr>
           </thead>
@@ -158,17 +158,9 @@ const AdminOrganizers: React.FC = () => {
                 <td className="fw-semibold">{organizer.name}</td>
                 <td className="text-muted">
                   {organizer.contactEmail || '-'}
-                  {organizer.contactPhone ? <div className="small">{organizer.contactPhone}</div> : null}
-                  {organizer.website ? (
-                    <div className="small">
-                      <a href={organizer.website} target="_blank" rel="noreferrer">
-                        {organizer.website}
-                      </a>
-                    </div>
-                  ) : null}
                 </td>
-                <td className="text-muted small">
-                  {organizer.ownerUserEmail || organizer.ownerUserId || '-'}
+                <td className="text-muted">
+                  {organizer.contactPhone ? <div className="small">{organizer.contactPhone}</div> : null}
                 </td>
                 <td className="d-flex gap-2">
                   <Button size="sm" variant="outline-primary" onClick={() => openEdit(organizer)}>
@@ -223,27 +215,6 @@ const AdminOrganizers: React.FC = () => {
                 placeholder="0901 234 567"
                 disabled={saving}
               />
-            </Form.Group>
-            <Form.Group className="mb-3" controlId="organizerWebsite">
-              <Form.Label>Website</Form.Label>
-              <Form.Control
-                value={form.website}
-                onChange={(e) => handleChange('website', e.target.value)}
-                placeholder="https://"
-                disabled={saving}
-              />
-            </Form.Group>
-            <Form.Group className="mb-3" controlId="organizerOwner">
-              <Form.Label>Owner UserId (tuỳ chọn)</Form.Label>
-              <Form.Control
-                value={form.ownerUserId}
-                onChange={(e) => handleChange('ownerUserId', e.target.value)}
-                placeholder="Nhập ID người dùng được giao quản lý"
-                disabled={saving}
-              />
-              <Form.Text className="text-muted">
-                Dùng khi bạn đã có tài khoản user và muốn gắn quyền quản lý cho họ.
-              </Form.Text>
             </Form.Group>
             <Form.Group className="mb-3" controlId="organizerDescription">
               <Form.Label>Mô tả</Form.Label>

@@ -283,7 +283,7 @@ const AdminVenues: React.FC = () => {
               </Col>
               <Col md={6}>
                 <Form.Group controlId="venueProvince">
-                  <Form.Label>Tỉnh/Bang</Form.Label>
+                  <Form.Label>Tỉnh</Form.Label>
                   <Form.Control
                     value={form.province}
                     onChange={(e) => handleChange('province', e.target.value)}

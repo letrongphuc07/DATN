@@ -11,6 +11,7 @@ using ticketsales.Data;
 using ticketsales.DTOs;
 using ticketsales.Hubs;
 using ticketsales.Models;
+using ticketsales.Services;
 
 namespace ticketsales.Controllers
 {
@@ -21,11 +22,13 @@ namespace ticketsales.Controllers
     {
         private readonly ApplicationDbContext _db;
         private readonly IHubContext<OrderHub> _hubContext;
+        private readonly IEmailService _emailService;
 
-        public OrdersController(ApplicationDbContext db, IHubContext<OrderHub> hubContext)
+        public OrdersController(ApplicationDbContext db, IHubContext<OrderHub> hubContext, IEmailService emailService)
         {
             _db = db;
             _hubContext = hubContext;
+            _emailService = emailService;
         }
 
         [HttpPost("checkout")]
@@ -315,6 +318,20 @@ namespace ticketsales.Controllers
             await _hubContext.Clients.Group($"user_{userId}").SendAsync("OrderUpdated", response);
             await _hubContext.Clients.Group("admin").SendAsync("OrderUpdated", response);
 
+            // Send email notification
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    await _emailService.SendOrderCreatedEmailAsync(createdOrder);
+                }
+                catch (Exception ex)
+                {
+                    // Log error but don't fail the request
+                    Console.WriteLine($"Failed to send order created email: {ex.Message}");
+                }
+            });
+
             return CreatedAtAction(nameof(GetById), new { orderId = createdOrder.Id }, response);
         }
 
@@ -537,6 +554,20 @@ namespace ticketsales.Controllers
             await _hubContext.Clients.Group($"order_{orderId}").SendAsync("OrderUpdated", response);
             await _hubContext.Clients.Group("admin").SendAsync("OrderUpdated", response);
 
+            // Send email notification
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    await _emailService.SendPaymentConfirmedByUserEmailAsync(updatedOrder);
+                }
+                catch (Exception ex)
+                {
+                    // Log error but don't fail the request
+                    Console.WriteLine($"Failed to send payment confirmed by user email: {ex.Message}");
+                }
+            });
+
             return Ok(response);
         }
 
@@ -678,6 +709,20 @@ namespace ticketsales.Controllers
             await _hubContext.Clients.Group(orderGroup).SendAsync("OrderUpdated", response);
             await _hubContext.Clients.Group(userGroup).SendAsync("OrderUpdated", response);
             await _hubContext.Clients.Group(adminGroup).SendAsync("OrderUpdated", response);
+
+            // Send email notification
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    await _emailService.SendPaymentConfirmedByAdminEmailAsync(updatedOrder);
+                }
+                catch (Exception ex)
+                {
+                    // Log error but don't fail the request
+                    Console.WriteLine($"Failed to send payment confirmed by admin email: {ex.Message}");
+                }
+            });
 
             return Ok(response);
         }

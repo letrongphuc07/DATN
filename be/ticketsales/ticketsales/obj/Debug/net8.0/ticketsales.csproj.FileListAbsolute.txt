@@ -201,3 +201,4 @@ D:\DoAnTotNghiep\be\ticketsales\ticketsales\bin\Debug\net8.0\package.json
 D:\DoAnTotNghiep\be\ticketsales\ticketsales\bin\Debug\net8.0\Newtonsoft.Json.dll
 D:\DoAnTotNghiep\be\ticketsales\ticketsales\bin\Debug\net8.0\System.Net.WebSockets.WebSocketProtocol.dll
 D:\DoAnTotNghiep\be\ticketsales\ticketsales\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+D:\DoAnTotNghiep\be\ticketsales\ticketsales\obj\Debug\net8.0\ticketsales.sourcelink.json

@@ -108,6 +108,7 @@ builder.Services
     });
 
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
+builder.Services.AddScoped<IEmailService, EmailService>();
 
 // Background service for auto-cancelling expired orders
 builder.Services.AddHostedService<OrderExpirationService>();
